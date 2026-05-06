@@ -1,0 +1,170 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sim-postgres
+    environment:
+      POSTGRES_DB: sim_trading
+      POSTGRES_USER: simuser
+      POSTGRES_PASSWORD: simpwd123
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U simuser -d sim_trading"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - sim-network
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: sim-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - sim-network
+
+  kafka:
+    image: apache/kafka:3.9.0
+    container_name: sim-kafka
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_PROCESS_ROLES: broker,controller
+    ports:
+      - "9092:9092"
+    networks:
+      - sim-network
+
+  gateway:
+    build:
+      context: .
+      dockerfile: services/gateway/Dockerfile
+    container_name: sim-gateway
+    ports:
+      - "8888:8888"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/sim_trading
+      SPRING_REDIS_HOST: redis
+      JWT_SECRET: ${JWT_SECRET:-dev-secret-key-change-in-production-use-256-bit-minimum}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - sim-network
+
+  user-service:
+    build:
+      context: .
+      dockerfile: services/user-service/Dockerfile
+    container_name: sim-user-service
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/sim_trading
+      SPRING_DATASOURCE_USERNAME: simuser
+      SPRING_DATASOURCE_PASSWORD: simpwd123
+      SPRING_REDIS_HOST: redis
+      JWT_SECRET: ${JWT_SECRET:-dev-secret-key-change-in-production-use-256-bit-minimum}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - sim-network
+
+  product-service:
+    build:
+      context: .
+      dockerfile: services/product-service/Dockerfile
+    container_name: sim-product-service
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/sim_trading
+      SPRING_DATASOURCE_USERNAME: simuser
+      SPRING_DATASOURCE_PASSWORD: simpwd123
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - sim-network
+
+  order-service:
+    build:
+      context: .
+      dockerfile: services/order-service/Dockerfile
+    container_name: sim-order-service
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/sim_trading
+      SPRING_DATASOURCE_USERNAME: simuser
+      SPRING_DATASOURCE_PASSWORD: simpwd123
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - sim-network
+
+  payment-service:
+    build:
+      context: services/payment-service
+      dockerfile: Dockerfile
+    container_name: sim-payment-service
+    ports:
+      - "3001:3001"
+    environment:
+      DATABASE_URL: postgresql://simuser:simpwd123@postgres:5432/sim_trading
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - sim-network
+
+  notification-service:
+    build:
+      context: services/notification-service
+      dockerfile: Dockerfile
+    container_name: sim-notification-service
+    ports:
+      - "3002:3002"
+    environment:
+      DATABASE_URL: postgresql://simuser:simpwd123@postgres:5432/sim_trading
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - sim-network
+
+networks:
+  sim-network:
+    driver: bridge
+
+volumes:
+  pgdata:

@@ -1,0 +1,37 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: user-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/sim_trading
+    username: simuser
+    password: simpwd123
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+jwt:
+  secret: dev-secret-key-change-in-production-use-256-bit-minimum
+  expiration-ms: 3600000
+  refresh-expiration-ms: 604800000
+
+sms:
+  mock-code: 123456
+
+logging:
+  level:
+    com.simtrading: DEBUG

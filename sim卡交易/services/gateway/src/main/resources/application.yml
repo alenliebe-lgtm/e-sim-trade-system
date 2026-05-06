@@ -1,0 +1,24 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: gateway
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowed-origin-patterns: "http://localhost:*"
+            allowed-methods: GET,POST,PUT,DELETE,OPTIONS
+            allowed-headers: "*"
+            allow-credentials: true
+
+jwt:
+  secret: dev-secret-key-change-in-production-use-256-bit-minimum
+  expiration-ms: 3600000
+  refresh-expiration-ms: 604800000
+
+logging:
+  level:
+    com.simtrading.gateway: DEBUG

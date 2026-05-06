@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sudo -u postgres psql -c \"SELECT version\\(\\);\")",
+      "Bash(redis-cli ping *)",
+      "Bash(createuser simuser *)",
+      "Bash(psql -U postgres -c \"CREATE ROLE simuser WITH LOGIN PASSWORD 'simpwd123' SUPERUSER;\")",
+      "Bash(psql -U postgres -c \"ALTER ROLE simuser WITH PASSWORD 'simpwd123';\")",
+      "Bash(psql -h localhost -p 5432 -U postgres -w -c \"SELECT 1;\")",
+      "Bash(psql -h /var/run/postgresql -p 5432 -c \"SELECT current_user;\")",
+      "Bash(sudo -u postgres psql -c \"CREATE ROLE simuser WITH LOGIN PASSWORD 'simpwd123' SUPERUSER; CREATE DATABASE sim_trading OWNER simuser;\")",
+      "Bash(pg_config --version)",
+      "Read(//run/postgresql/**)",
+      "Read(//etc/postgresql/16/main/**)",
+      "Bash(psql \"host=localhost port=5432 dbname=postgres user=postgres password=postgres\" -c \"SELECT 1;\")",
+      "Read(//home/chenyeqi/**)",
+      "Bash(command -v node)",
+      "Bash(apt list *)",
+      "Bash(snap list *)",
+      "Bash(python3 -c \"import sokoban; print\\('语法检查通过'\\)\")",
+      "Bash(node --input-type=module)",
+      "Bash(node -e ' *)",
+      "Bash(xargs ls -la)",
+      "Bash(awk '{print $NF}')",
+      "Bash(xargs ls)"
+    ],
+    "additionalDirectories": [
+      "/home/chenyeqi/code"
+    ]
+  }
+}
