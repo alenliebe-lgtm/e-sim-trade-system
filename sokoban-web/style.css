@@ -1,0 +1,212 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #1a1a2e;
+  --surface: #16213e;
+  --surface2: #0f3460;
+  --accent: #e94560;
+  --accent2: #f5a623;
+  --text: #eaeaea;
+  --text-dim: #8892a4;
+  --radius: 12px;
+  --shadow: 0 4px 24px rgba(0,0,0,.4);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px 16px 40px;
+}
+
+#app {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Header */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+header h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -.5px;
+}
+
+.header-info {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  background: var(--surface2);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--accent2);
+  white-space: nowrap;
+}
+
+/* Canvas area */
+main {
+  position: relative;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  min-height: 320px;
+}
+
+#canvas {
+  border-radius: 8px;
+  display: block;
+  image-rendering: pixelated;
+  max-width: 100%;
+}
+
+/* Win overlay */
+.win-box {
+  text-align: center;
+}
+
+#winOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10,10,25,.88);
+  border-radius: var(--radius);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(4px);
+  animation: fadeIn .3s ease;
+}
+
+#winOverlay.hidden { display: none; }
+
+.win-emoji { font-size: 3rem; margin-bottom: 8px; }
+
+.win-box h2 {
+  font-size: 2rem;
+  color: var(--accent2);
+  margin-bottom: 8px;
+}
+
+.win-box p {
+  color: var(--text-dim);
+  margin-bottom: 20px;
+  font-size: .95rem;
+}
+
+.win-box p strong { color: var(--text); }
+
+.win-btns {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* Buttons */
+button {
+  background: var(--surface2);
+  color: var(--text);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s, transform .1s;
+}
+
+button:hover { background: #1a4a80; transform: translateY(-1px); }
+button:active { transform: translateY(0); }
+
+button.primary {
+  background: var(--accent);
+}
+button.primary:hover { background: #ff2d55; }
+
+/* Controls row */
+.controls { display: flex; justify-content: center; }
+
+.btn-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Level select */
+.level-select {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.level-select .label {
+  color: var(--text-dim);
+  font-size: .85rem;
+  white-space: nowrap;
+}
+
+#levelBtns {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+#levelBtns button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 8px;
+  font-size: .85rem;
+}
+
+#levelBtns button.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+#levelBtns button.solved {
+  background: #1a6b3a;
+  color: #6fffaa;
+}
+
+#levelBtns button.solved.active {
+  background: #0f9f55;
+}
+
+/* Keyboard hint */
+.keyboard-hint {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  color: var(--text-dim);
+  font-size: .78rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}

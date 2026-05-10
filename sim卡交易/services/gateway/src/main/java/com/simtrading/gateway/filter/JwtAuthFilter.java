@@ -28,7 +28,9 @@ public class JwtAuthFilter implements GlobalFilter, Ordered {
             "/api/auth/login",
             "/api/auth/refresh",
             "/api/products",
-            "/api/categories"
+            "/api/categories",
+            "/api/payments/alipay/notify",
+            "/api/payments/wechat/notify"
     );
 
     private static final List<String> PUBLIC_PREFIXES = List.of(

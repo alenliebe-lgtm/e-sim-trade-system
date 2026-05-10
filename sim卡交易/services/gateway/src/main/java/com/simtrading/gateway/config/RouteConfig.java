@@ -27,8 +27,14 @@ public class RouteConfig {
                         .path("/api/admin/products/**")
                         .uri("http://localhost:8081"))
                 .route("order-service", r -> r
-                        .path("/api/orders/**")
+                        .path("/api/orders/**", "/api/admin/orders/**")
                         .uri("http://localhost:8082"))
+                .route("payment-service", r -> r
+                        .path("/api/payments/**")
+                        .uri("http://localhost:3001"))
+                .route("notification-service", r -> r
+                        .path("/api/notifications/**")
+                        .uri("http://localhost:3002"))
                 .build();
     }
 }

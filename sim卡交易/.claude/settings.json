@@ -22,7 +22,25 @@
       "Bash(node -e ' *)",
       "Bash(xargs ls -la)",
       "Bash(awk '{print $NF}')",
-      "Bash(xargs ls)"
+      "Bash(xargs ls)",
+      "Bash(mvn install *)",
+      "Bash(npm install *)",
+      "Bash(npx tsc *)",
+      "Bash(node_modules/.bin/tsc --noEmit --skipLibCheck)",
+      "Bash(./node_modules/.bin/tsc --noEmit --skipLibCheck)",
+      "Bash(npm --prefix /home/chenyeqi/code/sim卡交易/services/payment-service install)",
+      "Bash(mvn --version)",
+      "Bash(docker-compose -f docker-compose.dev.yml up -d)",
+      "Bash(java -jar target/gateway-1.0.0-SNAPSHOT.jar --spring.profiles.active=dev)",
+      "Bash(java -jar target/order-service-1.0.0-SNAPSHOT.jar --spring.profiles.active=dev)",
+      "Bash(docker run *)",
+      "Bash(apt-get update *)",
+      "Bash(apt-get install *)",
+      "Bash(sudo apt-get update)",
+      "Bash(sudo apt-get install -y postgresql postgresql-contrib)",
+      "Bash(sudo service postgresql start)",
+      "Bash(chmod +x /home/chenyeqi/code/sim卡交易/scripts/setup_database.sh)",
+      "Bash(git add *)"
     ],
     "additionalDirectories": [
       "/home/chenyeqi/code"

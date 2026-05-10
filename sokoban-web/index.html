@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>推箱子</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>📦 推箱子</h1>
+      <div class="header-info">
+        <span class="badge">第 <span id="levelNum">1</span> 关</span>
+        <span class="badge">步数 <span id="moves">0</span></span>
+        <span class="badge">推箱 <span id="pushes">0</span></span>
+      </div>
+    </header>
+
+    <main>
+      <canvas id="canvas"></canvas>
+      <div id="winOverlay" class="hidden">
+        <div class="win-box">
+          <div class="win-emoji">🎉</div>
+          <h2>过关！</h2>
+          <p>步数 <strong id="winMoves">0</strong> 步 · 推箱 <strong id="winPushes">0</strong> 次</p>
+          <div class="win-btns">
+            <button id="btnReplay">重玩</button>
+            <button id="btnNext" class="primary">下一关 →</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="controls">
+      <div class="btn-group">
+        <button id="btnUndo" title="U">↩ 撤销</button>
+        <button id="btnReset" title="R">↺ 重置</button>
+        <button id="btnPrev" title="[">◀ 上关</button>
+        <button id="btnNextLevel" title="]">下关 ▶</button>
+      </div>
+    </div>
+
+    <div class="level-select">
+      <span class="label">选关：</span>
+      <div id="levelBtns"></div>
+    </div>
+
+    <div class="keyboard-hint">
+      <span>WASD / ↑↓←→ 移动</span>
+      <span>U 撤销</span>
+      <span>R 重置</span>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

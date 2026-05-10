@@ -157,6 +157,43 @@ CREATE INDEX idx_payments_order ON payments(order_id);
 CREATE INDEX idx_payments_payment_no ON payments(payment_no);
 
 -- ============================================
+-- 8. refunds 退款记录表
+-- ============================================
+CREATE TABLE refunds (
+    id              BIGSERIAL       PRIMARY KEY,
+    refund_no       VARCHAR(32)     NOT NULL UNIQUE,
+    payment_id      BIGINT          NOT NULL REFERENCES payments(id),
+    order_id        BIGINT          NOT NULL REFERENCES orders(id),
+    amount          DECIMAL(10,2)   NOT NULL,
+    reason          VARCHAR(200),
+    status          VARCHAR(20)     NOT NULL DEFAULT 'PENDING'
+                    CHECK (status IN ('PENDING','SUCCESS','FAILED')),
+    provider_refund_id VARCHAR(100),
+    created_at      TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
+    updated_at      TIMESTAMPTZ     NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX idx_refunds_payment ON refunds(payment_id);
+
+-- ============================================
+-- 9. notifications 通知表
+-- ============================================
+CREATE TABLE notifications (
+    id              BIGSERIAL       PRIMARY KEY,
+    user_id         BIGINT          NOT NULL REFERENCES users(id),
+    type            VARCHAR(30)     NOT NULL
+                    CHECK (type IN ('ORDER_CREATED','PAYMENT_SUCCESS','ORDER_SHIPPED','ORDER_COMPLETED','REFUND_SUCCESS')),
+    title           VARCHAR(200)    NOT NULL,
+    content         VARCHAR(500),
+    is_read         BOOLEAN         NOT NULL DEFAULT FALSE,
+    metadata        JSONB           DEFAULT '{}',
+    created_at      TIMESTAMPTZ     NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX idx_notifications_user ON notifications(user_id, created_at DESC);
+CREATE INDEX idx_notifications_unread ON notifications(user_id, is_read) WHERE NOT is_read;
+
+-- ============================================
 -- 种子数据
 -- ============================================
 

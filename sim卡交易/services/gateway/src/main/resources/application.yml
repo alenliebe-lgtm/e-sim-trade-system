@@ -4,6 +4,11 @@ server:
 spring:
   application:
     name: gateway
+  datasource:
+    url: jdbc:postgresql://localhost:5432/sim_trading
+    username: simuser
+    password: simpwd123
+    driver-class-name: org.postgresql.Driver
   cloud:
     gateway:
       globalcors:

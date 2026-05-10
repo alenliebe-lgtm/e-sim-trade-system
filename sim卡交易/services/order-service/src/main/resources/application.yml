@@ -16,6 +16,9 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
 
+product-service:
+  url: http://localhost:8081
+
 logging:
   level:
     com.simtrading: DEBUG
