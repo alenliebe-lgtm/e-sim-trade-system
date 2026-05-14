@@ -40,7 +40,11 @@
       "Bash(sudo apt-get install -y postgresql postgresql-contrib)",
       "Bash(sudo service postgresql start)",
       "Bash(chmod +x /home/chenyeqi/code/sim卡交易/scripts/setup_database.sh)",
-      "Bash(git add *)"
+      "Bash(git add *)",
+      "Bash(git remote *)",
+      "Bash(git commit -m 'Initial commit: SIM card trading platform project with microservices architecture *)",
+      "Bash(git push *)",
+      "Bash(git config *)"
     ],
     "additionalDirectories": [
       "/home/chenyeqi/code"

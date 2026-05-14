@@ -1,5 +1,5 @@
 import { WebSocketServer, WebSocket } from 'ws';
-import { Server } from 'http';
+import { Server, IncomingMessage } from 'http';
 import pino from 'pino';
 
 const logger = pino({ name: 'notification-service' });
@@ -11,7 +11,7 @@ class WebSocketManager {
   init(server: Server): void {
     this.wss = new WebSocketServer({ server, path: '/ws' });
 
-    this.wss.on('connection', (ws: WebSocket, req) => {
+    this.wss.on('connection', (ws: WebSocket, req: IncomingMessage) => {
       const userId = this.parseUserId(req.url);
       if (!userId) {
         ws.close(4001, 'Unauthorized');
@@ -36,7 +36,7 @@ class WebSocketManager {
         logger.info({ userId }, 'WebSocket disconnected');
       });
 
-      ws.on('error', (err) => {
+      ws.on('error', (err: Error) => {
         logger.error({ err, userId }, 'WebSocket error');
       });
 

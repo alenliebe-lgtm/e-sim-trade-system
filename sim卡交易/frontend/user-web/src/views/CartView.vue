@@ -56,7 +56,7 @@ function removeItem(productId: number) {
             :model-value="item.quantity"
             :min="1"
             size="small"
-            @update:model-value="(v) => cart.updateQuantity(item.productId, v || 1)"
+            @update:model-value="(v: number) => cart.updateQuantity(item.productId, v || 1)"
           />
           <span class="subtotal">¥{{ (item.price * item.quantity).toFixed(2) }}</span>
           <el-button type="danger" text @click="removeItem(item.productId)">删除</el-button>

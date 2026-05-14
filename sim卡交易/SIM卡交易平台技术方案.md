@@ -25,7 +25,6 @@
 - Vue3 + TypeScript + Vite
 - React + TypeScript + Vite（可选）
 - Element Plus / Ant Design
-
 **辅助服务**
 - Node.js 微服务（支付、短信等）
 - Docker + Kubernetes 部署

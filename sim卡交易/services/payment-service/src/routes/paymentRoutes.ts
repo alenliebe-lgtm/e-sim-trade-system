@@ -47,7 +47,7 @@ export function createPaymentRoutes(paymentService: PaymentService): Router {
   // Query payment status
   router.get('/:paymentNo', async (req: Request, res: Response) => {
     try {
-      const payment = await paymentService.getPayment(req.params.paymentNo);
+      const payment = await paymentService.getPayment(req.params.paymentNo as string);
       if (!payment) {
         res.status(404).json({ code: 40403, message: '支付记录不存在', data: null, timestamp: Date.now() });
         return;
@@ -76,7 +76,7 @@ export function createPaymentRoutes(paymentService: PaymentService): Router {
   // Mock callback - triggers payment success (dev only)
   router.post('/mock-callback/:paymentNo', async (req: Request, res: Response) => {
     try {
-      await paymentService.handleMockCallback(req.params.paymentNo);
+      await paymentService.handleMockCallback(req.params.paymentNo as string);
       res.json({ code: 200, message: 'success', data: null, timestamp: Date.now() });
     } catch (err: any) {
       res.status(500).json({ code: 50000, message: err.message, data: null, timestamp: Date.now() });

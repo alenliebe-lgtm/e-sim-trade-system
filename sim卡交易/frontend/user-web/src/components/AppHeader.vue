@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+import { useCartStore } from '@/stores/cart'
 
 const router = useRouter()
 const authStore = useAuthStore()
+const cart = useCartStore()
 </script>
 
 <template>
@@ -16,6 +18,14 @@ const authStore = useAuthStore()
 
       <nav class="nav-links">
         <router-link to="/">首页</router-link>
+        <router-link to="/cart" class="cart-link">
+          购物车
+          <el-badge v-if="cart.totalCount > 0" :value="cart.totalCount" class="cart-badge" />
+        </router-link>
+        <template v-if="authStore.isLoggedIn">
+          <router-link to="/orders">我的订单</router-link>
+          <router-link to="/profile">个人中心</router-link>
+        </template>
       </nav>
 
       <div class="user-area">
@@ -91,6 +101,9 @@ const authStore = useAuthStore()
 .nav-links a.router-link-active {
   color: #409eff;
 }
+.cart-link { position: relative; }
+.cart-badge { position: absolute; top: -8px; right: -18px; }
+.cart-badge :deep(.el-badge__content) { font-size: 10px; }
 .user-area {
   margin-left: auto;
 }
